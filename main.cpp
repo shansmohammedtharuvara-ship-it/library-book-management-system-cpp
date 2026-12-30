@@ -2,7 +2,8 @@
 #include <string>
 using namespace std;
 
-class LibraryBook {
+class LibraryBook
+{
 private:
     int bookId;
     string bookTitle;
@@ -13,53 +14,59 @@ private:
     static int totalRecords;
 
 public:
+
     // Default constructor
-    LibraryBook() {
+    LibraryBook()
+    {
         bookId = 0;
         bookTitle = "";
         authorName = "";
         numberOfCopies = 0;
-        price = 0.0;
+        price = 0;
         totalRecords++;
     }
 
     // Parameterized constructor
-    LibraryBook(int id, string title, string author, int copies, float bookPrice) {
+    LibraryBook(int id, string title, string author, int copies, float p)
+    {
         bookId = id;
         bookTitle = title;
         authorName = author;
         numberOfCopies = copies;
-        price = bookPrice;
+        price = p;
         totalRecords++;
     }
 
     // Copy constructor
-    LibraryBook(const LibraryBook &book) {
-        bookId = book.bookId;
-        bookTitle = book.bookTitle;
-        authorName = book.authorName;
-        numberOfCopies = book.numberOfCopies;
-        price = book.price;
+    LibraryBook(const LibraryBook &b)
+    {
+        bookId = b.bookId;
+        bookTitle = b.bookTitle;
+        authorName = b.authorName;
+        numberOfCopies = b.numberOfCopies;
+        price = b.price;
         totalRecords++;
     }
 
     void acceptDetails();
     void displayDetails();
     float calculateValue();
-    void showTitleLength();
+    void showPriceUsingPointer();
     void updateCopies(int &copies);
-    float* getPricePointer();
+    void showTitleLength();
 
-    static int getTotalRecords() {
+    static int getTotalRecords()
+    {
         return totalRecords;
     }
 };
 
-// Static data member definition
+// Definition of static data member
 int LibraryBook::totalRecords = 0;
 
-// Member function defined outside the class
-void LibraryBook::acceptDetails() {
+// Accept book details
+void LibraryBook::acceptDetails()
+{
     cout << "Enter Book ID: ";
     cin >> bookId;
     cin.ignore();
@@ -73,11 +80,13 @@ void LibraryBook::acceptDetails() {
     cout << "Enter Number of Copies: ";
     cin >> numberOfCopies;
 
-    cout << "Enter Price of One Book: ";
+    cout << "Enter Price: ";
     cin >> price;
 }
 
-void LibraryBook::displayDetails() {
+// Display book details
+void LibraryBook::displayDetails()
+{
     cout << "\nBook ID: " << bookId;
     cout << "\nBook Title: " << bookTitle;
     cout << "\nAuthor Name: " << authorName;
@@ -85,89 +94,120 @@ void LibraryBook::displayDetails() {
     cout << "\nPrice: Rs. " << price << endl;
 }
 
-float LibraryBook::calculateValue() {
+// Calculate total value of a book
+float LibraryBook::calculateValue()
+{
     return numberOfCopies * price;
 }
 
-void LibraryBook::showTitleLength() {
-    cout << "Title Length: " << bookTitle.length() << endl;
+// Access price using pointer
+void LibraryBook::showPriceUsingPointer()
+{
+    float *ptr;
+    ptr = &price;
+
+    cout << "Price using pointer: Rs. " << *ptr << endl;
 }
 
-void LibraryBook::updateCopies(int &copies) {
+// Update copies using reference
+void LibraryBook::updateCopies(int &copies)
+{
     numberOfCopies = copies;
 }
 
-float* LibraryBook::getPricePointer() {
-    return &price;
+// Display title length
+void LibraryBook::showTitleLength()
+{
+    cout << "Title Length: " << bookTitle.length() << endl;
 }
 
-int main() {
-    // Array of objects for three books (parameterized constructor)
+int main()
+{
+    // Array of three book objects
     LibraryBook books[3] = {
-        LibraryBook(1, "Book One", "Author One", 1, 100.0),
-        LibraryBook(2, "Book Two", "Author Two", 1, 150.0),
-        LibraryBook(3, "Book Three", "Author Three", 1, 200.0)
+        LibraryBook(1, "Book One", "Author One", 1, 100),
+        LibraryBook(2, "Book Two", "Author Two", 1, 150),
+        LibraryBook(3, "Book Three", "Author Three", 1, 200)
     };
 
-    cout << "===== LIBRARY BOOK MANAGEMENT SYSTEM =====\n";
-    cout << "\nEnter details for three books:\n";
+    int i;
+    float totalValue = 0;
 
-    for (int i = 0; i < 3; i++) {
-        cout << "\nDetails of Book " << i + 1 << endl;
+    cout << "===== LIBRARY BOOK MANAGEMENT SYSTEM =====\n";
+
+    // Accept details of three books
+    for (i = 0; i < 3; i++)
+    {
+        cout << "\nEnter details of Book " << i + 1 << endl;
         books[i].acceptDetails();
     }
 
+    // Display all book details
     cout << "\n===== BOOK DETAILS =====\n";
-    float totalValue = 0;
 
-    for (int i = 0; i < 3; i++) {
-        cout << "\nBook " << i + 1 << ":";
+    for (i = 0; i < 3; i++)
+    {
         books[i].displayDetails();
-        totalValue += books[i].calculateValue();
+
+        totalValue = totalValue + books[i].calculateValue();
     }
 
-    cout << "\nTotal value of all books: Rs. " << totalValue << endl;
+    cout << "\nTotal value of all books: Rs. "
+         << totalValue << endl;
 
-    // Pointer to access the price of a selected book
+    // Display price using pointer
     int selected;
-    cout << "\nEnter book number to view its price using pointer (1-3): ";
+
+    cout << "\nEnter book number to view price (1-3): ";
     cin >> selected;
 
-    if (selected >= 1 && selected <= 3) {
-        float *pricePointer = books[selected - 1].getPricePointer();
-        cout << "Price using pointer: Rs. " << *pricePointer << endl;
-    } else {
+    if (selected >= 1 && selected <= 3)
+    {
+        books[selected - 1].showPriceUsingPointer();
+    }
+    else
+    {
         cout << "Invalid book number.\n";
     }
 
-    // Reference parameter to update the number of copies
+    // Update number of copies using reference
     int newCopies;
+
     cout << "\nEnter book number to update copies (1-3): ";
     cin >> selected;
 
-    if (selected >= 1 && selected <= 3) {
+    if (selected >= 1 && selected <= 3)
+    {
         cout << "Enter new number of copies: ";
         cin >> newCopies;
+
         books[selected - 1].updateCopies(newCopies);
-        cout << "Updated book details:";
+
+        cout << "\nUpdated book details:";
         books[selected - 1].displayDetails();
-    } else {
+    }
+    else
+    {
         cout << "Invalid book number.\n";
     }
 
-    // String function to display the length of a title
+    // Display title length
     cout << "\n===== TITLE LENGTH =====\n";
-    for (int i = 0; i < 3; i++) {
-        cout << books[i].bookTitle; // title length is displayed by member function below
+
+    for (i = 0; i < 3; i++)
+    {
+        cout << "Book " << i + 1 << ": ";
         books[i].showTitleLength();
     }
 
-    // Demonstrating the copy constructor
+    // Demonstrate copy constructor
     LibraryBook copiedBook(books[0]);
-    cout << "\n===== COPIED BOOK (COPY CONSTRUCTOR) =====";
+
+    cout << "\n===== COPIED BOOK =====";
     copiedBook.displayDetails();
 
-    cout << "\nTotal number of book records/objects created: "
+    // Display total records
+    cout << "\nTotal number of records: "
          << LibraryBook::getTotalRecords() << endl;
 
     return 0;
